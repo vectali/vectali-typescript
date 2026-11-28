@@ -1,6 +1,6 @@
 {
   "name": "@vectali/sdk",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
   "description": "Vectali API TypeScript client: convert artwork and download SVG/PDF/EPS/DXF.",
