@@ -1,6 +1,6 @@
 {
   "name": "@vectali/sdk",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "license": "Apache-2.0",
   "description": "Vectali API TypeScript client: convert artwork and download SVG/PDF/EPS/DXF.",
@@ -17,14 +17,14 @@
     "provenance.json"
   ],
   "engines": {
-    "node": ">=26"
+    "node": ">=20"
   },
   "scripts": {
     "build": "tsc",
     "test": "npm run build && node --test test/*.test.mjs"
   },
   "devDependencies": {
-    "typescript": "7.0.2",
-    "@types/node": "26.6.5"
+    "typescript": "5.9.3",
+    "@types/node": "20.19.43"
   }
 }
