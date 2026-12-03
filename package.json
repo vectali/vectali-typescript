@@ -6,7 +6,7 @@
   "description": "Vectali API TypeScript client: convert artwork and download SVG/PDF/EPS/DXF.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vectali/vectali-typescript.git"
+    "url": "git+https://github.com/vectali/vectali-typescript.git"
   },
   "exports": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -26,5 +26,20 @@
   "devDependencies": {
     "typescript": "5.9.3",
     "@types/node": "20.19.43"
+  },
+  "homepage": "https://vectali.com",
+  "bugs": {
+    "url": "https://github.com/vectali/vectali-typescript/issues"
+  },
+  "keywords": [
+    "vectali",
+    "vectorization",
+    "raster-to-vector",
+    "svg",
+    "sdk"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
