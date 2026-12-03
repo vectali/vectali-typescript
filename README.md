@@ -63,4 +63,4 @@ await writeFile("logo.pdf", (await client.download(result.conversionId, "pdf")).
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.0`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.1`).
