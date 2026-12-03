@@ -8,17 +8,14 @@
 
 # Vectali TypeScript SDK
 
-Official Node.js & TypeScript client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires Node.js 20+ and TypeScript 5.9+.
+Official Node.js & TypeScript client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires Node.js 20+ and TypeScript 5.9+. The SDK has no external runtime dependencies.
 
 [Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api)
 
 ## Install
 
-Install from this GitHub release (`v0.3.1`):
-
 ```bash
-git clone --branch v0.3.1 https://github.com/vectali/vectali-typescript.git
-cd vectali-typescript && npm install && npm run build
+npm install @vectali/sdk
 ```
 
 > Every Vectali account includes **3 free hosted API trial conversions** so you can test end-to-end before choosing a plan.
@@ -27,7 +24,7 @@ cd vectali-typescript && npm install && npm run build
 
 ```ts
 import { readFile, writeFile } from "node:fs/promises";
-import { Vectali } from "@vectali/sdk"; // or "./dist/index.js" when built from source
+import { Vectali } from "@vectali/sdk";
 
 const client = new Vectali({ apiKey: process.env.VECTALI_API_KEY! });
 const result = await client.convert(await readFile("logo.png"), { filename: "logo.png" });
@@ -40,14 +37,14 @@ await writeFile("logo.pdf", (await client.download(result.conversionId, "pdf")).
 
 | Method | Description |
 | --- | --- |
-| `client.convert(input, options?)` | Accepts `File`, `Blob`, `Uint8Array`, or `ArrayBuffer`. Options: `filename`, `contentType`, `idempotencyKey`, `signal`. |
+| `client.convert(input, options?)` | Accepts `File`, `Blob`, `Uint8Array`, or `ArrayBuffer`. Options: `filename`, `contentType`, and `idempotencyKey`. |
 | `client.download(conversionId, format, options?)` | Downloads `"svg"`, `"pdf"`, `"eps"`, or `"dxf"` as `{ bytes: Uint8Array, contentType }`. Free after conversion. |
 | `client.getAllowance(options?)` | Returns current monthly plan allowance, granted credits, and remaining free trial conversions. |
 | `new Vectali().health(options?)` | Public health check; sends no `Authorization` header. |
 
 - Constructor options: `{ apiKey?, baseUrl?, timeoutMs? }` (defaults to `260_000` ms).
 - Failed requests throw `ApiError` with `status`, `details`, and response headers (`X-Vectali-Request-Id`, `Retry-After`).
-- Results use camelCase (`conversionId`, `allowanceUsedThisCall`). Lower-level `createClient`, `convertImage`, and `getVector` remain exported for compatibility.
+- Results use camelCase (`conversionId`, `allowanceUsedThisCall`). Use `createClient` as a factory or call `client.convertImage` and `client.getVector` with request objects.
 
 ## Limits & Billing
 
@@ -66,4 +63,4 @@ await writeFile("logo.pdf", (await client.download(result.conversionId, "pdf")).
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.3.1`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.0`).
